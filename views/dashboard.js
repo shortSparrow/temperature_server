@@ -1,6 +1,6 @@
-const { formatDate, escapeHtml } = require('../utils');
+import { formatDate, escapeHtml } from '../utils.js';
 
-function renderDashboard(records) {
+export function renderDashboard(records) {
   const rows = records
     .map((item) => {
       const formattedJson = escapeHtml(JSON.stringify(item.payload, null, 2));
@@ -220,5 +220,3 @@ function renderDashboard(records) {
 </body>
 </html>`;
 }
-
-module.exports = { renderDashboard };

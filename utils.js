@@ -1,23 +1,25 @@
-function formatDate(isoString) {
+export function formatDate(isoString) {
   const date = new Date(isoString);
-  const pad = (num) => String(num).padStart(2, '0');
 
-  const day = pad(date.getDate());
-  const month = pad(date.getMonth() + 1);
-  const year = date.getFullYear();
+  // Отримуємо компоненти часу строго в київському часовому поясі
+  const parts = new Intl.DateTimeFormat('uk-UA', {
+    timeZone: 'Europe/Kyiv',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).formatToParts(date);
 
-  const hours = pad(date.getHours());
-  const minutes = pad(date.getMinutes());
-  const seconds = pad(date.getSeconds());
-
-  return `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`;
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.day}.${map.month}.${map.year} ${map.hour}:${map.minute}:${map.second}`;
 }
 
-function escapeHtml(str) {
+export function escapeHtml(str) {
   return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
-
-module.exports = { formatDate, escapeHtml };

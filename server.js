@@ -1,5 +1,7 @@
-const http = require('node:http');
-const { handleRequest } = require('./router');
+import http from 'node:http';
+import { handleRequest } from './router.js';
+import { initDb } from './store.js';
+
 
 const PORT = process.env.PORT || 3000;
 
@@ -10,6 +12,8 @@ const server = http.createServer((req, res) => {
     res.end('Internal Server Error');
   });
 });
+
+await initDb();
 
 server.listen(PORT, () => {
   console.log(`Сервер запущено на http://localhost:${PORT}`);
